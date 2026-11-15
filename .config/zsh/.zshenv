@@ -65,3 +65,6 @@ export VISUAL="nvim"
 export SSH_AUTH_SOCK="${SSH_AUTH_SOCK:-$(gpgconf --list-dirs agent-ssh-socket 2>/dev/null)}"
 # Terminal pinentry fallback when no graphical session (e.g. over ssh)
 [[ -t 0 ]] && export GPG_TTY="$(tty)"
+
+# MCP server token used by pi-sandbox
+export PI_SANDBOX_MCP_TOKEN_FILE="$XDG_CONFIG_HOME/server-mcp/secrets/http-token"

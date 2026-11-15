@@ -319,9 +319,10 @@ window-rule {
     }
 }
 
-// Then, for Alacritty, set open-maximized back to false.
+// Then, for Alacritty and kitty, set open-maximized back to false.
 window-rule {
     match app-id="Alacritty"
+    match app-id="kitty"
     open-maximized false
 }
 
@@ -639,6 +640,13 @@ binds {
     // Powers off the monitors. To turn them back on, do any input like
     // moving the mouse or pressing any other key.
     // Mod+Shift+P { power-off-monitors; }
+
+    // mAIcrophone
+    Mod+Alt+Space       { spawn "/home/alessio/.local/bin/maic" "toggle"; }
+    Mod+Alt+BackSpace { spawn "/home/alessio/.local/bin/maic" "cancel"; }
+    Mod+Alt+L { spawn "/home/alessio/.local/bin/maic" "language" "next"; }
+    Mod+Alt+Period       { spawn "/home/alessio/.local/bin/maic" "punctuate" "period"; }
+    Mod+Alt+Slash { spawn "/home/alessio/.local/bin/maic" "punctuate" "question"; }
 }
 
 recent-windows {
