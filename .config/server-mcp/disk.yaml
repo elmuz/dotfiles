@@ -1,0 +1,65 @@
+# disk-health-mcp configuration for the containerized deployment.
+#
+# Installed at ~/.config/server-mcp/disk.yaml and mounted read-only at
+# /etc/server-mcp/config.yaml. Edit it on the host, then restart the unit.
+#
+# Migrated from ~/.config/disk-health-mcp/config.yaml. SMART data comes from
+# Telegraf through InfluxDB; the SSH fallback stays best-effort.
+
+executor: ssh
+
+ssh:
+  host: "192.168.178.3"
+  port: 22
+  username: "funkysloth"
+  key_path: "/run/secrets/ssh_key"
+  known_hosts: "/etc/server-mcp/known_hosts"
+  connect_timeout: 10
+  proxy_command:
+    - "/usr/local/bin/server-mcp-connect"
+    - "mcp-egress-proxy"
+    - "3128"
+    - "192.168.178.3"
+    - "22"
+
+security:
+  services_path: "/srv"
+  allow_generic_commands: false
+
+# Enable the SSH-based diagnostics (smartctl, nvme, lsblk, zpool, mdadm, iostat).
+host:
+  enabled: true
+
+influxdb:
+  enabled: true
+  host: "influxdb.catafal.co"
+  port: 443
+  use_https: true
+  database: "system-monitor"
+  query_limit: 1000
+
+prometheus:
+  enabled: false
+  host: "prometheus.catafal.co"
+  port: 443
+  use_https: true
+  query_timeout: "30s"
+
+transport:
+  type: streamable-http
+  host: "0.0.0.0"
+  port: 8000
+  path: "/mcp"
+  token_file: "/run/secrets/mcp_token"
+
+rate_limit:
+  enabled: true
+  max_calls: 10
+  window_seconds: 60
+
+output:
+  max_bytes: 64000
+
+audit:
+  enabled: true
+  path: "/var/lib/server-mcp/disk.jsonl"

@@ -1,0 +1,38 @@
+# openrouter-routing configuration
+#
+# Paths default to XDG locations:
+#   config: ${XDG_CONFIG_HOME:-~/.config}/openrouter-routing/config.toml
+#   cache:  ${XDG_CACHE_HOME:-~/.cache}/openrouter-routing/
+#   state:  ${XDG_STATE_HOME:-~/.local/state}/openrouter-routing/
+
+[paths]
+pi_agent_dir = "~/.pi/agent"
+sessions_glob = "~/.pi/agent/sessions/**/*.jsonl"
+
+[measure]
+# Only apply a default window when no --hours/--days/--since is passed.
+days = 7
+anchor = "latest"            # latest record (reproducible) or wall clock ("now")
+# projects = ["~/code", "~/projects"]
+# models = ["@preset/ds4-flash"]
+# routed_models = []
+# exclude_models = []
+
+[rank]
+top = 4
+healthy_only = true
+require_cache = true
+min_tps = 40
+max_ttft = 6
+tps_pct = "p90"
+ttft_pct = "p90"
+prefer = true
+max_price_from = 0
+
+# Routing targets. Add one block per model/preset you want to refresh.
+[[target]]
+name = "ds4-flash"
+kind = "preset"  # preset | pi-model
+preset = "ds4-flash"
+model = "~deepseek/deepseek-flash-latest"
+pi_model_id = "@preset/ds4-flash"

@@ -1,0 +1,95 @@
+# remote-server-mcp configuration for the containerized deployment.
+#
+# Installed at ~/.config/server-mcp/remote.yaml and mounted read-only at
+# /etc/server-mcp/config.yaml. Edit it on the host, then restart the unit.
+#
+# Migrated from ~/.config/remote-server-mcp/config.yaml. Container-specific
+# settings (key/known_hosts/token paths, streamable-http, audit path) are kept
+# from the container template; everything else comes from the host config.
+
+executor: ssh
+container_runtime: docker
+
+ssh:
+  host: "192.168.178.3"
+  port: 22
+  username: "funkysloth"
+  key_path: "/run/secrets/ssh_key"
+  known_hosts: "/etc/server-mcp/known_hosts"
+  connect_timeout: 10
+  proxy_command:
+    - "/usr/local/bin/server-mcp-connect"
+    - "mcp-egress-proxy"
+    - "3128"
+    - "192.168.178.3"
+    - "22"
+
+security:
+  services_path: "/srv"
+  # Containers created by the catafalco Ansible roles live in /srv only when a
+  # role owns a directory. These have no matching directory and no compose
+  # project label, so they must be allowlisted explicitly; otherwise
+  # list_containers() shows them with service "-" and every tool rejects them.
+  allowed_containers:
+    - watchtower
+    - wud
+    - flaresolverr
+    - whoami
+    - socket-proxy
+    - nebula-sync
+    - influxdb-explorer
+    - speedtest_tracker-db
+    - invidious-db
+    - invidious-companion
+  # Real systemd units on catafalco. smartd is an alias that journalctl -u
+  # does not follow; SnapRAID/mergerFS have no service to inspect.
+  host_units:
+    - telegraf
+    - smartmontools
+    - docker
+    - smbd
+  # Generic command execution is never implemented; reserved key.
+  allow_generic_commands: false
+
+health:
+  # NAS pools are separate mounts, so report the root filesystem and the
+  # mergerFS storage pool separately.
+  disk_paths:
+    - "/"
+    - "/mnt/storage"
+
+# Read-only metrics. catafalco exposes InfluxDB through SWAG over HTTPS with
+# token auth; the token comes from .env (INFLUXDB_TOKEN).
+influxdb:
+  enabled: true
+  host: "influxdb.catafal.co"
+  port: 443
+  use_https: true
+  database: "system-monitor"
+  query_limit: 1000
+
+prometheus:
+  enabled: false
+  host: "prometheus.catafal.co"
+  port: 443
+  use_https: true
+  query_timeout: "30s"
+
+transport:
+  type: streamable-http
+  host: "0.0.0.0"
+  port: 8000
+  path: "/mcp"
+  token_file: "/run/secrets/mcp_token"
+
+rate_limit:
+  enabled: true
+  max_calls: 10
+  window_seconds: 60
+
+output:
+  max_bytes: 64000
+
+audit:
+  enabled: true
+  path: "/var/lib/server-mcp/remote.jsonl"

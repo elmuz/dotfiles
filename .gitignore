@@ -12,3 +12,94 @@
 .pi/agent/models-store.json
 .pi/agent/trust.json
 .pi/agent/mcp-auth.json
+
+# ---- Volatile application state (config lives elsewhere) ----
+.config/qalculate/qalculate-gtk.cfg
+.config/mc/panels.ini
+.config/pavucontrol.ini
+.config/kde.org/ghostwriter.conf
+.config/ghb/EncodeLogs/
+.config/ghb/*.pid*
+
+# ---- Large/generated state under ~/.config (never dotfiles) ----
+.config/chromium/
+.config/cef_user_data/
+.config/Code - OSS/
+.config/JetBrains/
+.config/continue/
+.config/.continue/
+.config/github-copilot/
+.config/Mullvad VPN/
+.config/monero-project/
+.config/xfce4/
+.config/uv/
+
+# ---- Secrets: encrypted via yadm encrypt, never plaintext-tracked ----
+.config/gh/hosts.yml
+.config/server-mcp/.env
+.config/server-mcp/secrets/
+.config/server-mcp/ssh/id_ed25519
+
+# ---- Runtime state / caches ----
+.cache/
+.local/state/
+.local/lib/
+.local/share/containers/
+.local/share/Trash/
+
+# ---- User data directories in $HOME (not dotfiles) ----
+/Books/
+/Desktop/
+/Documents/
+/Downloads/
+/Games/
+/Monero/
+/Music/
+/Pictures/
+/Public/
+/Templates/
+/Videos/
+/code/
+/projects/
+/tools/
+/vms/
+
+# ---- Application state/caches in $HOME ----
+/.ansible/
+/.bitmonero/
+/.bun/
+/.copilot/
+/.gemini/
+/.gnupg/
+/.hermes/
+/.java/
+/.jetbrains/
+/.junie/
+/.mozilla/
+/.npm/
+/.pki/
+/.qwen/
+/.screen/
+/.shared-ringdb/
+/.thunderbird/
+/.vscode-oss/
+/.zen/
+/.python_history
+/.wget-hsts
+
+# ---- $XDG_DATA_HOME: ignore bulk, keep tracked dotfile areas ----
+/.local/share/*
+!/.local/share/applications/
+!/.local/share/dotfiles/
+!/.local/share/ghostwriter/
+!/.local/share/gnupg/
+!/.local/share/icons/
+!/.local/share/X11/
+!/.local/share/yadm/
+
+# yadm's own repo + generated theme/icon/backup data
+/.local/share/yadm/repo.git/
+/.local/share/icons/*
+!/.local/share/icons/default/
+/.local/share/ghostwriter/backups/
+/.local/share/ghostwriter/QtWebEngine/

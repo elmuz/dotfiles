@@ -1,16 +1,22 @@
 # yadm encrypt patterns — paths bundled into the gpg-encrypted archive
 # (output: ~/.local/share/yadm/archive, committed to the git repo).
 # NOTE: repo is PUBLIC → everything listed here MUST stay passphrase-protected.
+# NOTE: yadm does NOT support inline comments; keep comments on their own lines.
 
 # OpenSSH private keys (per-server; retired as gpg auth subkeys replace them)
 .ssh/*.key
 
 # Tool credentials
-.config/exercism/user.json
 .config/aws/credentials
+.config/gh/hosts.yml
+.config/server-mcp/.env
+.config/server-mcp/secrets/*
+.config/server-mcp/ssh/id_ed25519
 
 # GnuPG
-.local/share/gnupg/private-keys-v1.d/*   # secret key material (key-passphrase protected)
-.local/share/gnupg/pubring.kbx           # public keyring (required alongside secrets)
-.local/share/gnupg/openpgp-revocs.d/*    # revocation certificates
-.local/share/gnupg/sshcontrol            # ssh keygrip allow-list (non-secret)
+.local/share/gnupg/private-keys-v1.d/*
+.local/share/gnupg/pubring.kbx
+.local/share/gnupg/public-keys.d/pubring.db
+.local/share/gnupg/openpgp-revocs.d/*
+.local/share/gnupg/sshcontrol
+.local/share/gnupg/trustdb.gpg

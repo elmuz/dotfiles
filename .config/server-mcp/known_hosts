@@ -1,0 +1,24 @@
+# SSH known_hosts for the target.
+#
+# Populate this file on the host before starting the units:
+#   ssh-keyscan -H catafalco.example.com >> ~/.config/server-mcp/known_hosts
+#
+# Do not disable host key verification.
+# catafalco:22 SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4
+|1|ySycQWvyIuRmYU6XQ8M0Z5KE7Ao=|rFuEoatB2BA7CC7T3VyQPbqnkd0= ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC+aT8LUeAc+OhpynoQ146ZFtV7gEcp173k77hCt8qMc8OJwcBTxfIHB4HL6iCtVWIt7v6xtLEvrBOE2GLtJiREc1khTJZs+gpsxjYcRg36x0FV5NF+jvgoLrlNGAjkDwB4ytbVJsdxBXl/dX/d3c8TIT9W2s8EDN5494UJzyLqCWzZD3/evpHszW3rPhgmjEzhZtd2KhkNKXrYxSAw+saefBBy2/zLI5/OkLqsbxVj4ByrdrCSzZHw1dtTQ+fOfAsIqinzkyA1Lh0e2qOjhzm7ubxzxB8NxmH5MUvjEnmOx18FyCd04K2HDmgwmsY3plNGr+7V20PMPyJ9IuVEmfQzuWLIH1T+tKUqj3/Hh6Bb2e1Lx8sxrSBOyxm4E6/BFi1VztF0NNG9Q3Yu0tRdcjT6NLsuDqiMRsFvzvTFgvXnM8tTajDfcGJg7gs18Vb4iie3yeCSe3dQ6Qy7BOm8aP6Z3TbMBH5WTvQwEVD+Xzgf5SibaaItiqMQOSpAZMKQ5OE=
+# catafalco:22 SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4
+|1|WaD3TO/4gQbZv43sKsc9Oy6Tw1w=|7bosPWKDHQrz6tv93oXlvYoFbOs= ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBCM2dUTpo44pWhry9NDQ4smOOjPdj6msqjcwHGJem7YexqPJ21mscu7YknZ89EKUm3XXZJxKC4YUETUghf23nvo=
+# catafalco:22 SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4
+|1|usshN1//k91bvSRtsPVujy/IIK8=|1OE1nYCbkLj3Kv4lbbgfG43Lxh4= ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEJSq2gBx8WOG2YqQ+xX3b9mHPfoVDVuBuZjULdvZvmp
+# catafalco:22 SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4
+# catafalco:22 SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4
+# catafalco:22 SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4
+# 192.168.178.3:22 SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4
+|1|1efsJn2Dl+wgcRfTosDoCyi0GeI=|c9DnKpLKjj9XlCh4GLEaCHTjUMs= ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC+aT8LUeAc+OhpynoQ146ZFtV7gEcp173k77hCt8qMc8OJwcBTxfIHB4HL6iCtVWIt7v6xtLEvrBOE2GLtJiREc1khTJZs+gpsxjYcRg36x0FV5NF+jvgoLrlNGAjkDwB4ytbVJsdxBXl/dX/d3c8TIT9W2s8EDN5494UJzyLqCWzZD3/evpHszW3rPhgmjEzhZtd2KhkNKXrYxSAw+saefBBy2/zLI5/OkLqsbxVj4ByrdrCSzZHw1dtTQ+fOfAsIqinzkyA1Lh0e2qOjhzm7ubxzxB8NxmH5MUvjEnmOx18FyCd04K2HDmgwmsY3plNGr+7V20PMPyJ9IuVEmfQzuWLIH1T+tKUqj3/Hh6Bb2e1Lx8sxrSBOyxm4E6/BFi1VztF0NNG9Q3Yu0tRdcjT6NLsuDqiMRsFvzvTFgvXnM8tTajDfcGJg7gs18Vb4iie3yeCSe3dQ6Qy7BOm8aP6Z3TbMBH5WTvQwEVD+Xzgf5SibaaItiqMQOSpAZMKQ5OE=
+# 192.168.178.3:22 SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4
+|1|v+i06/NUUJZ6Z9HZBKXdzht61fE=|Sxfvr2G8OrhNyCj27roGzIhmjaE= ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBCM2dUTpo44pWhry9NDQ4smOOjPdj6msqjcwHGJem7YexqPJ21mscu7YknZ89EKUm3XXZJxKC4YUETUghf23nvo=
+# 192.168.178.3:22 SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4
+|1|oB/vFvLL3o/zNZ6Ggp0GoNWVYdE=|JblAolZk+1HivL9VCxpInzwzGw4= ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEJSq2gBx8WOG2YqQ+xX3b9mHPfoVDVuBuZjULdvZvmp
+# 192.168.178.3:22 SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4
+# 192.168.178.3:22 SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4
+# 192.168.178.3:22 SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4
