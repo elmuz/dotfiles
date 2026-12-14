@@ -12,6 +12,7 @@
 .pi/agent/models-store.json
 .pi/agent/trust.json
 .pi/agent/mcp-auth.json
+.pi/agent/crashes.json
 
 # ---- Volatile application state (config lives elsewhere) ----
 .config/qalculate/qalculate-gtk.cfg
@@ -36,6 +37,7 @@
 
 # ---- Secrets: encrypted via yadm encrypt, never plaintext-tracked ----
 .config/gh/hosts.yml
+.config/openrouter-routing/credentials
 .config/server-mcp/.env
 .config/server-mcp/secrets/
 .config/server-mcp/ssh/id_ed25519
