@@ -1,8 +1,12 @@
 {
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.10.0",
   "defaultProvider": "router",
   "defaultModel": "ds4-flash-effort",
   "defaultThinkingLevel": "high",
   "theme": "dark",
-  "enableInstallTelemetry": false
+  "enableInstallTelemetry": false,
+  "markdown": {
+    "codeBlockIndent": ""
+  },
+  "radiusIntroShown": true
 }
