@@ -164,6 +164,21 @@
     background: #2e3440;
   }
   
+  #bluetooth {
+    margin-top: 6px;
+    margin-left: 12px;
+    border-radius: 8px;
+    transition: none;
+    padding: 0 10px;
+    color: #81a1c1;
+    background: #2e3440;
+  }
+
+  #bluetooth.disabled,
+  #bluetooth.off {
+    color: #4c566a;
+  }
+
   #custom-wl-gammarelay-temperature {
     margin-top: 6px;
     margin-left: 12px;

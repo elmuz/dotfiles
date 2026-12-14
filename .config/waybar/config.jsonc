@@ -3,7 +3,31 @@
 	"layer": "top",
 	"modules-left": ["custom/powermenu", "niri/workspaces", "memory", "temperature", "power-profiles-daemon"],
 	"modules-center": ["niri/window"],
-	"modules-right": ["wireplumber", "battery", "backlight", "custom/wl-gammarelay-temperature", "clock", "network"],
+	"modules-right": ["wireplumber", "battery", "backlight", "custom/wl-gammarelay-temperature", "bluetooth", "network", "clock"],
+	"bluetooth": {
+		"format": "{icon}",
+		"format-icons": {
+			"off": "󰂲",
+			"on": "󰂯",
+			"connected": "󰂱"
+		},
+		"format-off": "󰂲",
+		"format-disabled": "󰂲",
+		"format-on": "󰂯",
+		"format-connected": "󰂱",
+		"format-no-controller": "󰂲",
+		"tooltip": true,
+		"tooltip-format-off": "Bluetooth off",
+		"tooltip-format-disabled": "Bluetooth disabled",
+		"tooltip-format-on": "No device connected",
+		"tooltip-format-connected": "{device_enumerate}",
+		"tooltip-format-enumerate-connected": "{device_alias}",
+		"tooltip-format-no-controller": "No Bluetooth controller",
+		"tooltip-format-connected-battery": "{device_enumerate}",
+		"tooltip-format-enumerate-connected-battery": "{device_alias} ({device_battery_percentage}%)",
+		"on-click": "bluetoothctl power on",
+		"on-click-right": "bluetoothctl power off"
+	},
 	"custom/wl-gammarelay-temperature": {
 		"format": "󱩌 {}",
 		"exec": "wl-gammarelay-rs watch {t}",
