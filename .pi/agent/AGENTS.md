@@ -15,6 +15,42 @@ homophones, missing/extra words, mangled identifiers, odd capitalization.
 - Ask a brief clarifying question only when the ambiguity changes what
   gets built, deleted, or committed. Don't nitpick grammar otherwise.
 - Don't correct my spelling or grammar unless I ask.
+- The harness name "Pi" is almost always transcribed as lowercase `py` or
+  `by`. In a sentence about the agent, a wrapper around it, or its config,
+  read those as Pi; leave genuine "by" alone.
+
+## My shell is zsh
+
+Commands you show me get pasted into an interactive zsh. Your own tool calls
+run bash — keep the two separate and don't leak zsh syntax into tool calls.
+
+- Quote globs and variables (`"$f"`, `./*.log`). zsh aborts with "no matches
+  found" where bash passes the pattern through literally.
+- Avoid `!` (history expansion), bare `=word` (equals expansion), and bare `^`.
+- Use `printf` instead of `echo -e`; zsh and bash echo disagree on escapes.
+- For anything I must paste, prefer a single line or a heredoc-free form
+  (`while IFS= read -r l; do ...; done`). Better still: tell me to edit the
+  file directly, or offer to write it yourself with a tool.
+- Don't ask me to paste a long base64 blob or a heredoc into a terminal.
+
+## Persist state in the repo, not in the session
+
+Never assume the next session can see this conversation. Treat the
+repository as the only durable memory.
+
+- When a unit of work is finished, update the project's tracking file
+  (TASKS.md, docs/roadmap.md, the issue list — whatever the repo already
+  uses) before ending the session. Mark what is done and cite the evidence:
+  the commit, the command you ran, the test that now passes.
+- Record what you rejected or tried and failed, not just what worked.
+  "Tried X; it broke Y because Z" is worth more than a clean summary.
+- Do not invent a tracking file in a repo that has none, and do not create
+  one for a single small fix. Propose it only when the work is multi-step.
+- Prefer a short handoff note over a rewritten status essay: what is done,
+  what is next, known landmines, the commands to check your work. Pointers
+  beat prose; the code and git history already hold the detail.
+- If I ask you to plan future work, put the plan in the repo as an ordered
+  list with acceptance criteria, not only in your reply.
 
 ## Commit messages follow Conventional Commits
 
@@ -189,3 +225,11 @@ Claude/Qwen/Copilot-specific instructions outside a harness doc):
 Clone the closest reference repo and follow it rather than inventing a new
 convention. Do not add tools my repos don't use (mypy, black, tox, poetry,
 flake8, pylint, nox).
+
+## Model preferences
+
+- Prefer GPT Luna (openai/gpt-*luna*) over any Gemini model for review,
+  judging, and second-opinion work. Do not pick a Gemini model when a Luna
+  model is available.
+- Do not treat this as a ranking of the best model: it is a preference that
+  names a family to avoid, based on a measured silent-accept failure mode.
